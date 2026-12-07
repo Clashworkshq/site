@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clashworks. More jobs, more nights off, one fixed price.</title>
-<meta name="description" content="Free 10-minute video review for local service businesses. I find what's costing you jobs and set up simple tools to fix it, at one fixed price.">
+<title>Clashworks. Stop losing customers you already earned.</title>
+<meta name="description" content="AI tools for owner-run businesses and experts: missed-call texts, quote follow-up, email and getting found on Google and ChatGPT. One fixed price, measured or your money back.">
 <meta name="theme-color" content="#F5F7FA">
-<meta property="og:title" content="Clashworks. More jobs, more nights off, one fixed price.">
-<meta property="og:description" content="Missed calls, slow quotes, late payments. I set up simple tools that handle them for you. Start with a free 10-minute video.">
+<meta property="og:title" content="Clashworks. Stop losing customers you already earned.">
+<meta property="og:description" content="Missed calls, quotes nobody followed up, a website ChatGPT never mentions. I build the fix at one fixed price and show you the number at 30 days.">
 <meta property="og:image" content="https://clashworks.co/assets/headshot-mint-512.webp">
 <meta property="og:url" content="https://clashworks.co/">
 <meta property="og:type" content="website">
@@ -19,6 +19,31 @@
   /* self-hosted, latin subset (every character the site uses); no request to Google */
   @font-face { font-family: "Archivo"; font-style: normal; font-weight: 500 900; font-stretch: 100%; font-display: swap; src: url(assets/fonts/archivo-latin.woff2) format("woff2"); }
   @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/hanken-grotesk-latin.woff2) format("woff2"); }
+/* ---------- 2026-12-07 redesign: hero film, who-for cards, maker chip ---------- */
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; pointer-events: none; }
+.hero-film + .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(11 18 32 / .92) 0%, rgb(11 18 32 / .6) 45%, rgb(11 18 32 / .15) 100%); }
+.hero-inner { position: relative; }
+.hero-by { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 14px; color: rgb(255 255 255 / .78); }
+.hero-by img { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 2px var(--em); object-fit: cover; }
+.hero-by strong { color: #fff; }
+.who { padding: clamp(56px, 8vw, 112px) 0 clamp(24px, 4vw, 48px); }
+.who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+@media (max-width: 980px) { .who-grid { grid-template-columns: repeat(2, 1fr); } }
+.who-card { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; aspect-ratio: 3 / 4; background: var(--navy); color: #fff; box-shadow: 0 30px 60px -40px rgb(11 18 32 / .6); }
+.who-card video, .who-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: scale .8s cubic-bezier(.2,.7,.2,1); }
+.who-card:hover video, .who-card:hover > img { scale: 1.04; }
+.who-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(11 18 32 / .94) 8%, rgb(11 18 32 / .35) 55%, rgb(11 18 32 / 0) 80%); }
+.who-card .body { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px; }
+.who-card .tag { display: inline-block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--em); }
+.who-card h3 { margin: 0 0 6px; font-size: clamp(19px, 1rem + .5vw, 23px); line-height: 1.15; color: #fff; }
+.who-card p { margin: 0; font-size: 15px; line-height: 1.45; color: rgb(255 255 255 / .82); }
+.proof .stat { border-left: 0; padding: 6px 0; }
+.proof .stat + .stat { border-left: 1px solid rgb(11 18 32 / .1); padding-left: clamp(14px, 2vw, 28px); }
+.proof .stat b { font-size: clamp(40px, 1.2rem + 3vw, 64px); background: linear-gradient(135deg, #047857, #10B981); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.proof .stat span { max-width: 20ch; font-weight: 600; color: var(--navy); }
+@media (max-width: 800px) { .proof .stat:nth-child(3) { border-left: 0; padding-left: 0; } }
+.who .note { margin-top: 14px; font-size: 13px; color: var(--muted, #5b6474); }
+@media (max-width: 560px) { .who-grid { grid-template-columns: 1fr; } .who-card { aspect-ratio: 4 / 3; } }
 </style>
 <!-- preloaded so the first paint (no longer held by a stylesheet) is already in the real fonts, with no swap shift -->
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -515,17 +540,14 @@ html { scroll-padding-top: 88px; }
    "url": "https://clashworks.co/",
    "logo": "https://clashworks.co/assets/logo.svg",
    "image": "https://clashworks.co/assets/headshot-mint-512.webp",
-   "description": "Free 10-minute video review for local service businesses. I find what's costing you jobs and set up simple tools to fix it, at one fixed price.",
+   "description": "AI tools for owner-run businesses and experts, anywhere: missed-call texts, quote and inquiry follow-up, email, and getting found on Google and ChatGPT. One fixed price, measured or your money back.",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "Dallas",
     "addressRegion": "TX",
     "addressCountry": "US"
    },
-   "areaServed": {
-    "@type": "City",
-    "name": "Dallas"
-   },
+   "areaServed": "Worldwide",
    "founder": {
     "@id": "https://clashworks.co/#clayton"
    },
@@ -602,6 +624,7 @@ html { scroll-padding-top: 88px; }
  ]
 }
 </script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4e75168dd75b453d8d19796b4875405e"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -629,19 +652,21 @@ html { scroll-padding-top: 88px; }
 <main id="main">
 <section class="hero" id="top">
   <div class="hero-stage">
+  <video class="hero-film cw-film" aria-hidden="true" muted loop playsinline preload="metadata" poster="assets/film/hero-poster.webp"><source src="assets/film/hero.webm" type="video/webm"><source src="assets/film/hero.mp4" type="video/mp4"></video><div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="op-float" id="op-float" aria-hidden="true"></span>
-      <span class="kicker on-navy">For local service businesses and rental owners</span>
-      <h1 id="headline"><span class="line">More jobs. More nights off.</span><span class="line"><em>One fixed price.</em></span></h1>
-      <p class="lede" data-reveal>I set up simple tools that text back missed calls, follow up on quotes and chase late payments for you.</p>
+      <span class="kicker on-navy">For owner-run businesses and experts, anywhere</span>
+      <h1 id="headline"><span class="line">Stop losing customers</span><span class="line"><em>you already earned.</em></span></h1>
+      <p class="lede" data-reveal>I build AI tools that text back missed calls, follow up on every quote and inquiry, and get you found when people ask Google or ChatGPT. One fixed price. You approve every word.</p>
       <div class="hero-actions">
         <a class="btn btn-beam" href="check.html"><span class="sheen" aria-hidden="true"></span><span>Get my free video review</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#packages">See the 4 packages</a>
+        <a class="btn btn-ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Book a 20-min call</a>
       </div>
-      <p class="hero-note" data-reveal><strong>Free. No pitch.</strong> Every fix is one fixed price, and you get your money back if we can't show you the number at 30 days.</p>
+      <p class="hero-note" data-reveal><strong>Measured or free.</strong> We agree on one number before I start. If I can't show it to you 30 days after delivery, you get your money back.</p>
+      <p class="hero-by" data-reveal><img src="assets/headshot-96.webp" width="36" height="36" alt=""><span><strong>Built by Clayton Trevino.</strong> You talk to the person who builds it.</span></p>
     </div>
     <div class="console" role="group" aria-labelledby="console-title">
       <div class="op-home" id="op-home">
@@ -689,10 +714,27 @@ html { scroll-padding-top: 88px; }
 
 <section class="proof" id="proof" aria-label="Real numbers so far">
   <div class="wrap row">
-    <div class="stat"><b>80</b><span>straight days a rental owner's bookings synced on their own</span><small>as of Nov 20</small></div>
-    <div class="stat"><b>$0</b><span>a day to run that sync</span></div>
-    <div class="stat"><b>94</b><span>pages launched with 0 automated accessibility issues</span></div>
-    <div class="stat"><b>1</b><span>free tool you can take today, the quote form</span></div>
+    <div class="stat"><b>24/7</b><span>Your follow-up never clocks out</span></div>
+    <div class="stat"><b>~1 wk</b><span>From yes to live, for most fixes</span></div>
+    <div class="stat"><b>100s</b><span>Of hours building AI for real businesses</span></div>
+    <div class="stat"><b>100%</b><span>Of your fee back if the number isn't there at 30 days</span></div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="kicker">Who I build for</span>
+      <h2>If you run it, I can take work off it.</h2>
+      <p class="lede">Different businesses, same leaks: the call nobody answered, the inquiry nobody followed up, the search where your name never came up.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card" data-reveal><video class="cw-film" muted loop playsinline preload="none" poster="assets/film/who-1.webp" aria-hidden="true"><source src="assets/film/who-1.webm" type="video/webm"><source src="assets/film/who-1.mp4" type="video/mp4"></video><div class="body"><span class="tag">Trades and contractors</span><h3>The call you miss on a job gets a text back.</h3><p>Before they try the next company. Every quote gets a follow-up too.</p></div></div>
+      <div class="who-card" data-reveal><video class="cw-film" muted loop playsinline preload="none" poster="assets/film/who-2.webp" aria-hidden="true"><source src="assets/film/who-2.webm" type="video/webm"><source src="assets/film/who-2.mp4" type="video/mp4"></video><div class="body"><span class="tag">Speakers, coaches and experts</span><h3>Get named when people ask ChatGPT who to hire.</h3><p>Your site, your Google listing and your email list working on the same goal: more bookings.</p></div></div>
+      <div class="who-card" data-reveal><video class="cw-film" muted loop playsinline preload="none" poster="assets/film/who-3.webp" aria-hidden="true"><source src="assets/film/who-3.webm" type="video/webm"><source src="assets/film/who-3.mp4" type="video/mp4"></video><div class="body"><span class="tag">Clubs and venues</span><h3>Every event inquiry answered and followed up.</h3><p>Even after the front desk closes. Nothing sits in an inbox for a week.</p></div></div>
+      <div class="who-card" data-reveal><video class="cw-film" muted loop playsinline preload="none" poster="assets/film/who-4.webp" aria-hidden="true"><source src="assets/film/who-4.webm" type="video/webm"><source src="assets/film/who-4.mp4" type="video/mp4"></video><div class="body"><span class="tag">Rental owners</span><h3>Bookings in one sheet. Owner reports on their own.</h3><p>Double bookings flagged before a guest finds them.</p></div></div>
+    </div>
+    <p class="note">Scenes are illustrations, not client photos.</p>
   </div>
 </section>
 
@@ -761,13 +803,13 @@ html { scroll-padding-top: 88px; }
         <p class="what">Quotes, reminders, late payments or the same five questions, done on their own.</p>
         <p class="price">from $1,000<small>About 1 week</small></p>
       </div>
-      <div class="pack" data-pkg="Rental Owner Reports">
-        <h3><a href="check.html" aria-label="Rental Owner Reports: start with a free video review">Rental Owner Reports</a></h3>
-        <p class="what">Bookings in one sheet daily, double bookings flagged, monthly owner reports.</p>
-        <p class="price">from $1,500<small>Then from $150 a month</small></p>
+      <div class="pack" data-pkg="Get Found on Google and ChatGPT">
+        <h3><a href="check.html" aria-label="Get Found on Google and ChatGPT: start with a free video review">Get Found on Google and ChatGPT</a></h3>
+        <p class="what">Your Google listing, review requests and pages fixed, then a monthly check on whether ChatGPT and Google suggest you.</p>
+        <p class="price">from $2,000<small>Then from $500 a month</small></p>
       </div>
     </div>
-    <p class="else"><strong>Need something else?</strong> Websites, your Google listing and custom tools are on <a href="services.html">the full list</a>.</p>
+    <p class="else"><strong>Need something else?</strong> Websites, email, rental owner reports and custom tools are on <a href="services.html">the full list</a>.</p>
   </div>
 </section>
 
@@ -779,10 +821,10 @@ html { scroll-padding-top: 88px; }
       <h2>Real things, running right now.</h2>
     </div>
     <div class="bgrid spot" role="region" aria-label="Six builds" tabindex="0">
-      <div class="build" data-reveal><span class="tag time">Saves time</span><h3>Bookings that type themselves</h3><p>Bookings land in one sheet every morning.</p><p class="num">80 days straight<small>$0 a run, as of Nov 20</small></p></div>
-      <div class="build" data-reveal><span class="tag cost">Pays less</span><h3>A booking site that skips the middleman</h3><p>Built so guests can book direct and the owner keeps the fee.</p><p class="num">5 homes, 61 pages<small>Live Oct 2026. Direct bookings: TBD</small></p></div>
-      <div class="build" data-reveal><span class="tag money">Makes money</span><h3>A website that sorts your leads</h3><p>Real buyers get flagged for a follow-up.</p><p class="num">Live Sept 2026<small>Leads a week: TBD</small></p></div>
-      <div class="build" data-reveal><span class="tag money">Makes money</span><h3>Found when buyers ask AI</h3><p>24 buyer questions to ChatGPT, Google and Perplexity.</p><p class="num">0 of 24 before<small>Re-check Oct 28</small></p></div>
+      <div class="build" data-reveal><span class="tag time">Saves time</span><h3>Bookings that type themselves</h3><p>Bookings land in one sheet every morning.</p><p class="num">Since Sept 2026<small>Every morning, $0 a run</small></p></div>
+      <div class="build" data-reveal><span class="tag cost">Pays less</span><h3>A booking site that skips the middleman</h3><p>Built so guests can book direct and the owner keeps the fee.</p><p class="num">5 homes, 61 pages<small>Live since Oct 2026</small></p></div>
+      <div class="build" data-reveal><span class="tag money">Makes money</span><h3>A website that sorts your leads</h3><p>Real buyers get flagged for a follow-up.</p><p class="num">Live Sept 2026<small>Every lead gets a follow-up flag</small></p></div>
+      <div class="build" data-reveal><span class="tag money">Makes money</span><h3>Found when buyers ask AI</h3><p>24 buyer questions to ChatGPT, Google and Perplexity.</p><p class="num">0 of 24 at the start<small>Baseline Sept 2026, before any fix</small></p></div>
       <div class="build" data-reveal><span class="tag money">Makes money</span><h3>A quote form you can call back</h3><p>Phone required, no captcha, counts its own leads.</p><p class="num"><a href="https://github.com/Clashworkshq/quote-form">Free on GitHub</a><small>Public since Sept 2026</small></p></div>
       <div class="build" data-reveal><span class="tag cost">Pays less</span><h3>Sites that pass the checks</h3><p>Checked for screen readers, keyboards and phones.</p><p class="num">0 issues, 94 pages<small>Automated checks</small></p></div>
     </div>
@@ -798,7 +840,7 @@ html { scroll-padding-top: 88px; }
     <div class="me-copy" data-reveal>
       <span class="kicker">Who you're working with</span>
       <h2>It's just me. And the robot.</h2>
-      <p>I'm Clayton Trevino, Finance and Real Estate at SMU Cox. I spent hundreds of hours learning to fix business problems with AI so you don't have to. No sales team, no handoff. You talk to the person who builds it.</p>
+      <p>I'm Clayton Trevino, a Finance and Real Estate major at SMU's Cox School of Business. I spent hundreds of hours learning to fix business problems with AI so you don't have to. No sales team, no handoff. You talk to the person who builds it, and you see the numbers I see.</p>
       <a class="btn btn-ghost on-paper" href="about.html">More about me
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -856,12 +898,12 @@ html { scroll-padding-top: 88px; }
   <div class="wrap">
     <div data-reveal>
       <img class="op-static" src="assets/operator-point-left-still-480.webp" width="480" height="480" alt="" loading="lazy">
-      <h2>Find out what's costing you jobs. Free.</h2>
+      <h2>Find out what's costing you customers. Free.</h2>
       <p>I take two a week, and you hear back within 7 days either way.</p>
       <a class="btn btn-beam" href="check.html"><span class="sheen" aria-hidden="true"></span><span>Get my free video review</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="small">Already know what you want? Say so in the form. I'll reply with three questions and a fixed price.</p>
+      <p class="small">Already know what you want? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Book a 20-minute call</a> and leave with a fixed price.</p>
     </div>
   </div>
 </section>
@@ -1063,5 +1105,18 @@ window.addEventListener("DOMContentLoaded", () => {
 </script>
 <script src="assets/liquid.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script>
+/* films: play only on screen, never when motion is reduced */
+(() => {
+  const films = [...document.querySelectorAll("video.cw-film")];
+  const still = () => document.documentElement.classList.contains("rm");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !still()) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: "120px" });
+  films.forEach(v => io.observe(v));
+  new MutationObserver(() => films.forEach(v => still() ? v.pause() : null)).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
 </body>
 </html>
