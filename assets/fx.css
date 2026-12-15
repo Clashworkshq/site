@@ -173,3 +173,42 @@ html.fx-on .fx-sub .case:hover, html.fx-on .fx-sub .svc:hover, html.fx-on .fx-su
 .rm-switch .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
 .rm-switch[aria-checked="true"] .knob { background: var(--emerald-deep, #047857); }
 .rm-switch[aria-checked="true"] .knob::after { transform: translateX(12px); }
+
+/* ---------- typing (2026-12-15). The words are in the page the whole time: what is not typed yet is only
+   transparent, so no letter moves, and screen readers and search engines get every line. fx.js cuts each
+   text node into a typed half (.fx-ty-on) and a still-to-come half (.fx-ty-off), moves the cut, and puts the
+   original text node back when the line is done. ---------- */
+html.fx-on .fx-ty-wait, html.fx-on .fx-ty-wait * { color: transparent !important; }
+html.fx-on .fx-ty-off { color: transparent; }
+html.fx-on li.fx-ty-wait::marker { color: var(--fx-dot, rgb(11 18 32 / .26)); }
+html.fx-on .win.money li.fx-ty-wait::marker { color: rgb(255 255 255 / .3); }
+html.fx-on .fx-ty-on.fx-caret { border-right: 2px solid var(--fx-caret, currentColor); margin-right: -2px; }
+html.fx-on .fx-ty-on.fx-caret.fx-blink { animation: fx-blink .8s steps(1) infinite; }
+@keyframes fx-blink { 50% { border-right-color: transparent; } }
+.build-list b { --fx-caret: #34D399; }
+.fx-sub .case h2 { --fx-caret: var(--emerald-deep, #047857); }
+
+/* the three big lists: named cursors glide in, click a line and type it (the layer is decoration only) */
+.fx-mc { display: none; }
+html.fx-on .fx-mc-host { position: relative; }
+html.fx-on .fx-mc { display: block; position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; overflow: clip; }
+.fx-mc-c { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .28s ease-out; will-change: transform, opacity; }
+.fx-mc-c.on { opacity: 1; }
+.fx-mc-c svg { display: block; width: 25px; height: 27px; overflow: visible; transform-origin: 3px 3px; filter: drop-shadow(0 2px 4px rgb(11 18 32 / .3)); }
+.fx-mc-c path { fill: var(--c); stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.fx-mc-c .n { position: absolute; left: 18px; top: 23px; padding: 6px 10px; border-radius: 3px 11px 11px 11px; background: var(--c); color: var(--k, #fff);
+  font: 700 12px/1 var(--font, "Hanken Grotesk", system-ui, sans-serif); letter-spacing: .01em; white-space: nowrap; box-shadow: 0 6px 14px -4px rgb(11 18 32 / .35); }
+.fx-mc-c.flip .n { left: auto; right: 2px; border-radius: 11px 3px 11px 11px; }
+.fx-mc-c .r { position: absolute; left: -10px; top: -10px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--c); opacity: 0; }
+
+/* ClashBot's answer in the console decodes into place. The real line stays where screen readers hear it
+   change once; the copy that flickers is hidden from them. Each word holds its final width, so nothing reflows. */
+.fx-readout { display: none; }
+html.fx-on .fx-readout { display: block; }
+html.fx-on #readout.fx-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fx-dw { position: relative; display: inline-block; }
+.fx-dw-f { visibility: hidden; }
+.fx-dw-s { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.fx-dw-x { opacity: .5; }
+
+@media print { .fx-ty-wait, .fx-ty-wait *, .fx-ty-off { color: inherit !important; } .fx-mc { display: none !important; } }
