@@ -96,6 +96,10 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
   /* the same, when the visitor flips the Reduce motion switch */
   .rm *, .rm *::before, .rm *::after { transition: none !important; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-tag { font-family: var(--font, inherit); font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #047857; margin-top: 3px; white-space: nowrap; }
+  @media (max-width: 480px) { .brand-tag { font-size: 10px; letter-spacing: 0; white-space: normal; max-width: 125px; line-height: 1.2; } }
+  .nav-links .btn { white-space: nowrap; }
 </style>
 <link rel="stylesheet" href="/assets/liquid.css">
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4e75168dd75b453d8d19796b4875405e"}'></script><!-- End Cloudflare Web Analytics -->
@@ -107,7 +111,7 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="Clashworks home">
       <img src="/assets/logo.svg" alt="" width="34" height="34">
-      Clashworks
+      <span class="brand-text">Clashworks<small class="brand-tag">AI that integrates, optimizes, expedites.</small></span>
     </a>
     <a class="back" data-liquid="" href="/"><span class="arrow" aria-hidden="true">&larr;</span>Home</a>
   </div>

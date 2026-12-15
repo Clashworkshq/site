@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){var m;try{m=localStorage.getItem("cw-motion")}catch(e){}if(m==="reduce"||m==="paused"||(m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("rm")})(document.documentElement)</script>
+<title>What I've built. Clashworks</title>
+<meta name="description" content="AI agents, workflows and websites Clayton Trevino has built and launched, with the real numbers behind each one.">
+<meta name="theme-color" content="#F5F7FA">
+<meta property="og:title" content="What I've built. Clashworks">
+<meta property="og:description" content="AI agents, workflows and websites, with the real numbers behind each one.">
+<meta property="og:image" content="https://clashworks.co/assets/headshot-mint-512.webp">
+<meta property="og:url" content="https://clashworks.co/builds.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://clashworks.co/builds.html">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+  /* self-hosted, latin subset (every character the site uses); no request to Google */
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 500 900; font-stretch: 100%; font-display: swap; src: url(assets/fonts/archivo-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(assets/fonts/hanken-grotesk-latin.woff2) format("woff2"); }
+</style>
+<style>
+  :root {
+    --ink: #0B1220;
+    --ink-2: #3B4453;
+    --ink-3: #6B7280;
+    --paper: #F5F7FA;
+    --paper-2: #FFFFFF;
+    --line: #E3E8EF;
+    --emerald: #10B981;
+    --emerald-deep: #047857;
+    --mint: #D1FAE5;
+    --mint-2: #ECFDF5;
+    --radius: 14px;
+    --max: 1360px;
+    --font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+    --display: "Archivo", "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.5; font-size: 17px; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--emerald-deep); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; }
+
+  .wrap { width: min(var(--max), calc(100% - clamp(32px, 5vw, 72px))); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+  h1 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.6rem); font-weight: 800; letter-spacing: -0.035em; }
+  h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.2rem); letter-spacing: -0.025em; }
+  h3 { font-size: 1.25rem; line-height: 1.25; }
+  p.lede { font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem); color: var(--ink-2); max-width: 36em; }
+
+  /* nav (same as the homepage; links to its sections go back to index.html) */
+  .nav { position: sticky; top: 0; z-index: 50; transition: background-color .25s, box-shadow .25s; }
+  .nav.is-stuck { background: rgb(245 247 250 / .78); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 1px 0 var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; text-decoration: none; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .brand img { width: 34px; height: 34px; }
+  .nav-links { display: flex; gap: 26px; align-items: center; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); font-weight: 500; font-size: .95rem; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+  .nav-links a[aria-current] { font-weight: 700; }
+  .nav-links a:not(.btn) { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; padding-bottom: 3px; transition: background-size .3s cubic-bezier(.2,.7,.2,1), color .2s; }
+  .nav-links a:not(.btn):hover, .nav-links a:not(.btn):focus-visible { background-size: 100% 1.5px; }
+  .nav-links .btn { padding: 10px 16px; font-size: .95rem; }
+  @media (max-width: 1099px) { .nav-links li:not(.cta-li) { display: none; } }
+
+  /* buttons (the green press button itself comes from assets/ui.css) */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--emerald); color: var(--ink); text-decoration: none;
+    font-weight: 700; padding: 15px 22px; border-radius: 999px; border: 0;
+  }
+
+  /* page head */
+  .page-head { padding: clamp(40px, 6vw, 88px) 0 clamp(8px, 2vw, 24px); }
+  .page-head .wrap { display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 4vw, 64px); align-items: center; }
+  .page-head h1 { margin-bottom: 18px; }
+  .page-head .lede a { color: var(--emerald-deep); font-weight: 600; }
+  .page-head img { width: clamp(120px, 16vw, 220px); height: auto; }
+  @media (max-width: 720px) { .page-head .wrap { grid-template-columns: 1fr; } .page-head img { display: none; } }
+
+  /* the four groups, each a plain grid of cards */
+  .group { padding: clamp(36px, 5vw, 64px) 0 0; }
+  .group-head { margin-bottom: clamp(18px, 2.4vw, 28px); }
+  .group-head h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+  .group-head p { margin-top: 8px; color: var(--ink-2); font-size: 1.08rem; max-width: 36em; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 18px; list-style: none; }
+  .svc { display: flex; flex-direction: column; background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .svc h3 { margin-bottom: 10px; }
+  .svc .what { color: var(--ink-2); font-size: 1rem; margin-bottom: 20px; }
+  .svc .price { margin-top: auto; font: 800 1.75rem/1 var(--display); letter-spacing: -.02em; }
+  .svc .price small { display: block; margin-top: 8px; font: 600 .9rem/1.35 var(--font); letter-spacing: 0; color: var(--ink-2); }
+  .svc .btn { align-self: flex-start; margin-top: 20px; }
+  @media (max-width: 560px) { .svc .btn { align-self: stretch; } }
+
+  /* closing note */
+  .fine { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 96px); }
+  .fine p { max-width: 40em; color: var(--ink-2); font-size: 1.05rem; }
+  .fine p strong { color: var(--ink); }
+  .fine a { color: var(--emerald-deep); font-weight: 600; }
+
+  /* footer */
+  footer { padding: 36px 0 44px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; color: var(--ink-3); font-size: .93rem; }
+  footer ul { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; }
+  footer a { text-decoration: none; color: var(--ink-2); font-weight: 500; }
+  footer a:hover { color: var(--ink); }
+
+  html.rm { scroll-behavior: auto; }
+  .rm * { transition-duration: .01ms !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+  @media (min-width: 1000px) { .page-head h1 { font-size: clamp(2.2rem, .6rem + 4vw, 3.9rem); white-space: nowrap; max-width: none; } }
+  /* builds page */
+  .cases .wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-bottom: clamp(40px, 6vw, 72px); }
+  .case { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(22px, 2.6vw, 32px); scroll-margin-top: 96px; display: flex; flex-direction: column; }
+  .case:target { border-color: var(--em-deep); box-shadow: 0 0 0 3px rgba(16,185,129,.25); }
+  .case-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .case-n { font: 800 14px/1 var(--display); color: var(--ink-3); letter-spacing: .04em; }
+  .case .tag { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--mint); color: var(--em-deep); }
+  .case .tag.cost { background: #E8EEFF; color: #2A4BB5; }
+  .case .tag.money { background: #FFF4DB; color: #8A5A00; }
+  .case h2 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: 10px; }
+  .case p { color: var(--ink-2); line-height: 1.6; }
+  .case .case-num { margin-top: auto; padding-top: 18px; font: 800 1.3rem/1.2 var(--display); color: var(--navy); }
+  .case .case-num small { display: block; margin-top: 4px; font: 600 14px/1.3 var(--font); color: var(--ink-3); }
+  .case .case-num a { color: var(--em-deep); }
+  @media (max-width: 760px) { .cases .wrap { grid-template-columns: 1fr; } }
+  /* small-screen menu */
+  .nav-links li.menu-li { display: none; }
+  @media (max-width: 1099px) { .nav-links li.menu-li { display: block; } }
+  .nav-menu { position: relative; }
+  .nav-menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: .92rem; color: var(--ink); }
+  .nav-menu summary::-webkit-details-marker { display: none; }
+  .nav-menu .bars { display: grid; gap: 3px; }
+  .nav-menu .bars i { display: block; width: 14px; height: 2px; border-radius: 2px; background: currentColor; }
+  .nav-menu[open] summary { border-color: var(--em-deep, #047857); }
+  .menu-panel { position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgb(11 18 32 / .16); z-index: 60; }
+  .menu-panel li { display: block !important; }
+  .menu-panel a { display: block; padding: 11px 14px; border-radius: 10px; color: var(--ink) !important; font-weight: 600; text-decoration: none; background: none !important; }
+  .menu-panel a:hover, .menu-panel a:focus-visible, .menu-panel a[aria-current] { background: var(--mint, #D1FAE5) !important; }
+  @media (max-width: 600px) { .menu-panel { position: fixed; left: 12px; right: 12px; top: 64px; min-width: 0; } }
+  @media (max-width: 420px) { .nav-menu summary { padding: 9px 11px; font-size: 0; gap: 0; } .nav-links { gap: 10px !important; } }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-tag { font-family: var(--font, inherit); font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #047857; margin-top: 3px; white-space: nowrap; }
+  @media (max-width: 480px) { .brand-tag { font-size: 10px; letter-spacing: 0; white-space: normal; max-width: 125px; line-height: 1.2; } }
+</style>
+<link rel="stylesheet" href="assets/ui.css">
+<link rel="stylesheet" href="assets/signin.css">
+<link rel="stylesheet" href="assets/fx.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://clashworks.co/" },
+  { "@type": "ListItem", "position": 2, "name": "What I've built", "item": "https://clashworks.co/builds.html" }
+ ]
+}
+</script>
+<style>
+  /* after ui.css, which sets a larger h2 for the homepage sections */
+  .group-head h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+</style>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4e75168dd75b453d8d19796b4875405e"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Clashworks home">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span class="brand-text">Clashworks<small class="brand-tag">AI that integrates, optimizes, expedites.</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#packages">Packages</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="builds.html" aria-current="page">What I've built</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="about.html">Who I am</a></li>
+      <li class="signin-li"><a class="signin" href="https://portal.clashworks.co" rel="nofollow" aria-label="Client sign in"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path class="shackle" d="M5 7.2V5.2a3 3 0 0 1 6 0v2"/><rect class="body" x="2.8" y="7.2" width="10.4" height="7.3" rx="2"/><circle class="key" cx="8" cy="10.85" r="1.1"/></svg><span class="signin-text">Client sign in</span><span class="dot" aria-hidden="true"></span></a></li>
+      <li class="menu-li"><details class="nav-menu"><summary aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary><ul class="menu-panel"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="builds.html" aria-current="page">What I've built</a></li><li><a href="about.html">Who I am</a></li><li><a href="index.html#packages">Packages</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://portal.clashworks.co" rel="nofollow">Client sign in</a></li></ul></details></li>
+      <li class="cta-li"><a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Free discovery call</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main" class="fx-sub">
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <span class="kicker">What I've built</span>
+      <h1>Real things, running right now.</h1>
+      <p class="lede">Every build below is real and running, or clearly marked as built. Where there isn't a number yet, it says so. Client names and results appear only with the owner's written permission.</p>
+    </div>
+    <img src="assets/operator-scan-still-480.webp" width="480" height="480" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="cases">
+  <div class="wrap">
+    <article class="case" id="rental-sync">
+      <div class="case-top"><span class="case-n">01</span><span class="tag time">Saves time</span></div>
+      <h2>Bookings that type themselves</h2>
+      <p>An automation that pulls a vacation rental owner's bookings out of their booking platform into their spreadsheets every day, and flags double bookings and duplicates. It started on a fragile desktop setup that failed, so I moved it to a scheduled cloud run that has not missed a day since.</p>
+      <p class="case-num">Since Sept 2026<small>Every morning, $0 a run</small></p>
+    </article>
+    <article class="case" id="direct-booking">
+      <div class="case-top"><span class="case-n">02</span><span class="tag cost">Pays less</span></div>
+      <h2>A booking site that skips the middleman</h2>
+      <p>A fast site for a small vacation rental business, so guests can book direct instead of through the big platforms, and the owner keeps the fee. Checkout hands off to the booking system the owner already uses.</p>
+      <p class="case-num">5 homes, 61 pages<small>Live since Oct 2026</small></p>
+    </article>
+    <article class="case" id="lead-sorting">
+      <div class="case-top"><span class="case-n">03</span><span class="tag money">Makes money</span></div>
+      <h2>A website that sorts your leads</h2>
+      <p>A multi-page site for a small business, rebuilt and launched in days, with redirects from the old pages. The apply form sorts real leads from casual requests and hands the owner a follow-up task on every real one.</p>
+      <p class="case-num">Live Sept 2026<small>Every lead gets a follow-up flag</small></p>
+    </article>
+    <article class="case" id="ai-search">
+      <div class="case-top"><span class="case-n">04</span><span class="tag money">Makes money</span></div>
+      <h2>Found when buyers ask AI</h2>
+      <p>I asked AI search tools, including ChatGPT, Google and Perplexity, 24 questions a buyer would ask, and recorded where the business showed up. Then I fixed the pages that kept it hidden. A re-check measures the change, so the result is a number, not a feeling.</p>
+      <p class="case-num">0 of 24 at the start<small>Baseline Sept 2026, before any fix</small></p>
+    </article>
+    <article class="case" id="quote-form">
+      <div class="case-top"><span class="case-n">05</span><span class="tag money">Makes money</span></div>
+      <h2>A quote form you can call back</h2>
+      <p>A lead form that requires a phone number, skips the captcha, and counts its own submissions. Built for a local service business, and put in after the baseline was recorded, so the before and after are real. The code is free for anyone to use.</p>
+      <p class="case-num"><a href="https://github.com/Clashworkshq/quote-form">Free on GitHub</a><small>Public since Sept 2026</small></p>
+    </article>
+    <article class="case" id="launch-checks">
+      <div class="case-top"><span class="case-n">06</span><span class="tag cost">Pays less</span></div>
+      <h2>Sites that pass the checks</h2>
+      <p>Before a site goes live, I check that it works with a screen reader and a keyboard, that it has privacy and terms pages, that the images load fast, and that it fits a phone. Across three sites, the automated accessibility check found zero issues on 94 pages.</p>
+      <p class="case-num">0 issues, 94 pages<small>Automated checks on every launch</small></p>
+    </article>
+    <article class="case" id="inbox-agent">
+      <div class="case-top"><span class="case-n">07</span><span class="tag time">Saves time</span></div>
+      <h2>An AI agent that files the inbox</h2>
+      <p>I send it posts worth keeping. It reads each one, files it, and sends a short brief every Sunday by pop-up and phone. The first run filed 11 posts: 3 to use, 4 to park and 4 to skip.</p>
+      <p class="case-num">11 posts on run one<small>3 to use, 4 to park, 4 to skip</small></p>
+    </article>
+    <article class="case" id="prospecting">
+      <div class="case-top"><span class="case-n">08</span><span class="tag money">Makes money</span></div>
+      <h2>A prospecting workflow for a product brand</h2>
+      <p>A live prospect tracker for a product brand, built from public store lists and map data, with contact emails found automatically. A daily sync keeps it current and never overwrites the owner's own edits.</p>
+      <p class="case-num">Built<small>Daily sync, outreach not started</small></p>
+    </article>
+    <article class="case" id="calendar-booking">
+      <div class="case-top"><span class="case-n">09</span><span class="tag time">Saves time</span></div>
+      <h2>A booking workflow tied to the real calendar</h2>
+      <p>Online booking wired to the owner's actual calendar, with video calls and reminder emails, so the days that are free show up as free and nobody gets double booked.</p>
+      <p class="case-num">Live since Oct 2026<small>Free days show up as free</small></p>
+    </article>
+    <article class="case" id="lead-system">
+      <div class="case-top"><span class="case-n">10</span><span class="tag money">Makes money</span></div>
+      <h2>An automated lead system</h2>
+      <p>It searches the web for new leads, finds their contact details, tracks every follow-up email, and keeps current projects updated, so new business keeps coming in without someone doing the searching by hand.</p>
+      <p class="case-num">Built<small>Leads found and followed up on their own</small></p>
+    </article>
+    <article class="case" id="report-agent">
+      <div class="case-top"><span class="case-n">11</span><span class="tag time">Saves time</span></div>
+      <h2>An AI agent that builds the reports</h2>
+      <p>It pulls the numbers together into a report, so the owner stays on top of the decisions that need to be made fast without building the report by hand.</p>
+      <p class="case-num">Built<small>Reports without the manual work</small></p>
+    </article>
+    <article class="case" id="priority-agent">
+      <div class="case-top"><span class="case-n">12</span><span class="tag time">Saves time</span></div>
+      <h2>An AI agent for daily priorities</h2>
+      <p>It reads the email and updates a list of what needs attention first, every day, so the most important work is always at the top.</p>
+      <p class="case-num">Built<small>Refreshed daily</small></p>
+    </article>
+  </div>
+</section>
+
+<section class="fine">
+  <div class="wrap">
+    <p>Want one like this for your business? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Book a free discovery call</a> and we'll map out what to build first.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-meta"><span>&copy; 2026 Clashworks, run by Clayton Trevino. An Arizona-registered LLC based in Dallas, Texas.</span><button type="button" class="rm-switch" role="switch" aria-checked="false" hidden><span class="knob" aria-hidden="true"></span>Reduce motion</button></div>
+    <ul>
+      <li><a href="https://portal.clashworks.co" rel="nofollow">Client sign in</a></li>
+      <li><a href="about.html">Who I am</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="accessibility.html">Accessibility</a></li>
+      <li><a href="https://www.youtube.com/@clashworkshq">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@clashworkshq">TikTok</a></li>
+      <li><a href="https://www.instagram.com/clashworkshq">Instagram</a></li>
+      <li><a href="https://x.com/clashworkshq">X</a></li>
+      <li><a href="https://www.linkedin.com/company/clashworks">LinkedIn</a></li>
+      <li><a href="https://github.com/Clashworkshq">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js");
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("is-stuck", scrollY > 8);
+onScroll(); addEventListener("scroll", onScroll, { passive: true });
+</script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/fx.js" defer></script>
+</body>
+</html>

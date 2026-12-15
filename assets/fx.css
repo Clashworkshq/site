@@ -1,0 +1,175 @@
+/* Motion layer (2026-12-14). Loaded by the homepage, Who I am, What I've built and Services.
+   Everything here is an enhancement on top of the page's own layout and words:
+   - With no JavaScript, or with Reduce motion on (html.rm), every element sits in its finished state.
+   - assets/fx.js adds html.fx-on (never under html.rm), then .fx-in as things scroll into view.
+   - Pages need only the <link> and the <script>; fx.js finds what to animate by the classes already there. */
+
+:root { --fx-ready: 1; --fx-ease: cubic-bezier(.2, .7, .2, 1); }
+
+/* pages cross-fade into each other (ignored where unsupported) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+.rm::view-transition-group(*), .rm::view-transition-old(*), .rm::view-transition-new(*) { animation: none !important; }
+
+/* ---------- generic reveals (fx.js adds the classes, and removes them once the element has landed) ---------- */
+html.fx-on .fx-rise { opacity: 0; transform: translateY(18px); }
+html.fx-on .fx-rise.fx-in { opacity: 1; transform: none; transition: opacity .5s var(--fx-ease) var(--fd, 0s), transform .5s var(--fx-ease) var(--fd, 0s); }
+
+/* photos wipe open from the top */
+html.fx-on .fx-photo img { clip-path: inset(0 0 100% 0 round 16px); }
+html.fx-on .fx-photo figcaption { opacity: 0; }
+html.fx-on .fx-photo.fx-in img { clip-path: inset(0 0 0 0 round 16px); transition: clip-path .9s var(--fx-ease) var(--fd, 0s); }
+html.fx-on .fx-photo.fx-in figcaption { opacity: 1; transition: opacity .5s ease-out calc(var(--fd, 0s) + .45s); }
+
+/* the whole sentence, for screen readers, while the visible copy arrives word by word */
+.fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* line icons draw themselves */
+html.fx-on .fx-draw .fx-stroke { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); opacity: 0; }
+html.fx-on .fx-draw.fx-in .fx-stroke { animation: fx-draw .85s var(--fx-ease) calc(var(--fd, 0s) + var(--i, 0) * .1s) both; }
+@keyframes fx-draw { 0% { stroke-dashoffset: var(--len); opacity: 0; } 10% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+
+/* a line of text arrives word by word, coming into focus */
+html.fx-on .fx-words .fx-w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(8px); }
+html.fx-on .fx-words.fx-in .fx-w { opacity: 1; transform: none; filter: none; transition: opacity .5s var(--fx-ease), transform .5s var(--fx-ease), filter .5s var(--fx-ease); transition-delay: calc(.1s + var(--i, 0) * .07s); }
+
+/* ---------- a soft light follows the cursor across a group of cards (desktop pointers only) ---------- */
+.fx-spot-card { position: relative; }
+.fx-spot-card::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(280px circle at var(--sx, 50%) var(--sy, 50%), rgb(16 185 129 / .14), rgb(16 185 129 / 0) 65%); }
+.fx-spot-card::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), rgb(16 185 129 / .95), rgb(16 185 129 / 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.fx-spot.is-lit .fx-spot-card::after, .fx-spot.is-lit .fx-spot-card::before { opacity: 1; }
+.fx-spot.on-dark .fx-spot-card::after { background: radial-gradient(280px circle at var(--sx, 50%) var(--sy, 50%), rgb(110 231 183 / .13), rgb(110 231 183 / 0) 65%); }
+.fx-spot.on-dark .fx-spot-card::before { background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), rgb(110 231 183 / .9), rgb(110 231 183 / 0) 70%); }
+
+/* ---------- dark panels get a slow emerald glow behind the words ---------- */
+.quote-home, .says .quote, .custom-quote { position: relative; isolation: isolate; overflow: hidden; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); }
+.quote-home::before, .says .quote::before, .custom-quote::before { content: ""; position: absolute; z-index: -1; inset: -45%; pointer-events: none;
+  background:
+    radial-gradient(34% 40% at 24% 30%, rgb(16 185 129 / .34), rgb(16 185 129 / 0) 70%),
+    radial-gradient(28% 34% at 78% 72%, rgb(52 211 153 / .2), rgb(52 211 153 / 0) 70%),
+    radial-gradient(24% 28% at 64% 20%, rgb(14 116 144 / .24), rgb(14 116 144 / 0) 70%); }
+html.fx-on .quote-home::before, html.fx-on .says .quote::before, html.fx-on .custom-quote::before { animation: fx-aurora 18s ease-in-out infinite alternate; }
+@keyframes fx-aurora { from { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); } to { transform: translate3d(5%, 4%, 0) rotate(14deg) scale(1.12); } }
+
+/* the photo beside the quote settles in, then its two name labels drop on */
+html.fx-on .fx-ck img { transform: scale(1.1); opacity: 0; }
+html.fx-on .fx-ck .ck-label { opacity: 0; translate: 0 -10px; }
+html.fx-on .fx-ck.fx-in img { transform: none; opacity: 1; transition: transform 1.3s var(--fx-ease), opacity .6s ease-out; }
+html.fx-on .fx-ck.fx-in .ck-label { opacity: 1; translate: 0 0; transition: opacity .4s ease-out .7s, translate .45s var(--fx-ease) .7s; }
+html.fx-on .fx-ck.fx-in .ck-clayton { transition-delay: .95s; }
+.ck-frame img { transition: scale .8s var(--fx-ease); }
+html.fx-on .ck-frame:hover img { scale: 1.03; }
+
+/* ---------- homepage: proof strip ---------- */
+html.fx-on .fx-stats .stat-ic, html.fx-on .fx-stats .stat b, html.fx-on .fx-stats .stat > span:not(.stat-ic) { opacity: 0; transform: translateY(14px); }
+html.fx-on .fx-stats .stat b { filter: blur(8px); background-image: linear-gradient(115deg, #047857 0%, #10B981 42%, #A7F3D0 50%, #10B981 58%, #047857 100%); background-size: 300% 100%; background-position: 100% 0; }
+html.fx-on .fx-stats.fx-in .stat-ic, html.fx-on .fx-stats.fx-in .stat b, html.fx-on .fx-stats.fx-in .stat > span:not(.stat-ic) {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity .6s var(--fx-ease), transform .6s var(--fx-ease), filter .6s var(--fx-ease); transition-delay: calc(var(--i, 0) * .11s); }
+html.fx-on .fx-stats.fx-in .stat b { transition-delay: calc(var(--i, 0) * .11s + .08s); animation: fx-sheen 1.5s ease-out calc(var(--i, 0) * .11s + .45s) both; }
+html.fx-on .fx-stats.fx-in .stat > span:not(.stat-ic) { transition-delay: calc(var(--i, 0) * .11s + .16s); }
+@keyframes fx-sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---------- homepage: "Integrate. Optimize. Expedite." lights up one word at a time ---------- */
+html.fx-on [data-reveal] .trio span:not(.rise) { background: linear-gradient(#A7F3D0, #A7F3D0) no-repeat 0 92% / 0% .3em; }
+html.fx-on [data-reveal].in .trio span:not(.rise) { animation: fx-flash 1.15s var(--fx-ease) .5s both; }
+html.fx-on [data-reveal].in .trio span:not(.rise):nth-child(2) { animation-delay: .9s; }
+html.fx-on [data-reveal].in .trio span:not(.rise):nth-child(3) { animation-delay: 1.3s; }
+@keyframes fx-flash { 0% { background-size: 0% .3em; color: inherit; } 40%, 68% { background-size: 100% .3em; color: #047857; } 100% { background-size: 100% 0; color: inherit; } }
+@media (max-width: 600px) { html.fx-on .trio span:not(.rise) { width: fit-content; } }
+
+/* the green "result" bar catches the light once */
+.flow-result { position: relative; overflow: hidden; }
+html.fx-on .flow-result::after { content: ""; position: absolute; inset: 0; pointer-events: none; translate: -110% 0; background: linear-gradient(105deg, rgb(255 255 255 / 0) 35%, rgb(255 255 255 / .38) 50%, rgb(255 255 255 / 0) 65%); }
+html.fx-on .flow-result.in::after { animation: fx-sweep 1.3s ease-out .55s both; }
+@keyframes fx-sweep { to { translate: 110% 0; } }
+
+/* ---------- homepage: the system map builds itself, then data keeps moving through it ---------- */
+.sm-comet, .sm-ring { display: none; }
+html.fx-on .sysmap .fx-line { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); stroke-opacity: .4; animation: none; }
+html.fx-on .sysmap .fx-sm { opacity: 0; transform-box: fill-box; transform-origin: center; }
+html.fx-on .sysmap .fx-sm-in { transform: translateX(-16px); }
+html.fx-on .sysmap .fx-sm-out { transform: translateX(16px); }
+html.fx-on .sysmap .fx-sm-hub { transform: translateY(12px); }
+html.fx-on .sysmap.fx-in .fx-line { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--fx-ease) calc(.45s + var(--i, 0) * .07s); }
+html.fx-on .sysmap.fx-in .fx-line.out { transition-delay: calc(1.35s + var(--i, 0) * .08s); }
+html.fx-on .sysmap.fx-in .fx-sm { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .6s var(--fx-ease); }
+html.fx-on .sysmap.fx-in .fx-sm-in { transition-delay: calc(.05s + var(--i, 0) * .07s); }
+html.fx-on .sysmap.fx-in .fx-sm-hub { transition-delay: .85s; }
+html.fx-on .sysmap.fx-in .fx-sm-out { transition-delay: calc(1.75s + var(--i, 0) * .09s); }
+html.fx-on .sysmap.fx-in .fx-sm-lab { transition-delay: .3s; }
+html.fx-on .sysmap.fx-in .sm-comet { display: block; fill: none; stroke: #10B981; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 18px var(--len); stroke-dashoffset: 18px; opacity: 0; animation: fx-comet var(--dur, 4.4s) linear var(--delay, 2.6s) infinite; }
+html.fx-on .sysmap.fx-in .sm-comet.out { stroke: #047857; }
+@keyframes fx-comet { 0% { stroke-dashoffset: 18px; opacity: 0; } 4% { opacity: 1; } 40% { opacity: 1; } 46%, 100% { stroke-dashoffset: calc(-1 * var(--len)); opacity: 0; } }
+html.fx-on .sysmap.fx-in .sm-ring { display: block; fill: none; stroke: #10B981; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: fx-ring 3.4s ease-out 1.6s infinite; }
+@keyframes fx-ring { 0% { transform: scale(1); opacity: .75; } 60%, 100% { transform: scale(1.1, 1.14); opacity: 0; } }
+
+/* ---------- homepage: card rows arrive one after another ---------- */
+html.fx-on .kinds[data-reveal] li { opacity: 0; transform: translateY(16px); }
+html.fx-on .kinds[data-reveal].in li { opacity: 1; transform: none;
+  transition: opacity .5s var(--fx-ease) calc(.1s + var(--i, 0) * .06s), transform .5s var(--fx-ease) calc(.1s + var(--i, 0) * .06s), translate .25s ease-out, box-shadow .25s ease-out; }
+.kinds li { transition: translate .25s ease-out, box-shadow .25s ease-out; }
+.kinds .kind-ic { transition: transform .3s var(--fx-ease); }
+html.fx-on .kinds li:hover { translate: 0 -3px; box-shadow: 0 18px 36px -26px rgb(11 18 32 / .45); }
+html.fx-on .kinds li:hover .kind-ic { transform: translateY(-2px) rotate(-5deg) scale(1.06); }
+
+html.fx-on .areas-grid .win[data-reveal] li { opacity: 0; transform: translateX(-10px); }
+html.fx-on .areas-grid .win[data-reveal].in li { opacity: 1; transform: none; transition: opacity .45s ease-out, transform .45s var(--fx-ease); transition-delay: calc(.3s + var(--i, 0) * .03s); }
+
+html.fx-on .packs[data-reveal] .pack { opacity: 0; transform: translateY(18px); }
+html.fx-on .packs[data-reveal].in .pack { opacity: 1; transform: none;
+  transition: opacity .5s var(--fx-ease) calc(var(--i, 0) * .08s), transform .5s var(--fx-ease) calc(var(--i, 0) * .08s), translate .2s, box-shadow .2s, border-color .2s; }
+html.fx-on .packs[data-reveal] .inc li:not(.inc-h) { opacity: 0; transform: translateX(-8px); }
+html.fx-on .packs[data-reveal].in .inc li:not(.inc-h) { opacity: 1; transform: none; transition: opacity .4s ease-out, transform .4s var(--fx-ease); transition-delay: calc(.45s + var(--i, 0) * .08s + var(--j, 0) * .07s); }
+
+html.fx-on .build-list[data-reveal] li { opacity: 0; transform: translateY(12px); }
+html.fx-on .build-list[data-reveal].in li { opacity: 1; transform: none; transition: opacity .45s var(--fx-ease), transform .45s var(--fx-ease); transition-delay: calc(var(--i, 0) * .04s); }
+.build-list .bl-go svg { transition: translate .2s ease-out; }
+.build-list a:hover .bl-go svg, .build-list a:focus-visible .bl-go svg { translate: 4px 0; }
+
+/* the featured package: a light travels round its edge */
+@property --fx-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html.fx-on .pack.feat::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 1;
+  background: conic-gradient(from var(--fx-a), rgb(52 211 153 / 0) 0 62%, #34D399 84%, #ECFDF5 92%, rgb(52 211 153 / 0) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: fx-spin 5.5s linear infinite; }
+@keyframes fx-spin { to { --fx-a: 360deg; } }
+
+/* ---------- homepage: film banners (the same slots the photos sat in) ---------- */
+.promise-photo video { display: block; width: 100%; height: clamp(200px, 28vw, 340px); object-fit: cover; border-radius: 20px; }
+.areas-grid video.area-img { background: #0B1220; }
+
+/* the closing section picks the hero's film back up */
+.closing { isolation: isolate; }
+.closing-film { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .5; pointer-events: none; transform: scaleX(-1); -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / .5) 40%, #000 100%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / .5) 40%, #000 100%); }
+.rm .closing-film { opacity: .35; }
+
+/* ---------- inner pages: one entrance as the page opens (CSS only, so it never flashes) ---------- */
+html:not(.rm) .fx-sub .page-head .kicker, html:not(.rm) .fx-sub .page-head h1, html:not(.rm) .fx-sub .page-head .lede, html:not(.rm) .fx-sub .page-head img,
+html:not(.rm) .fx-sub > .hero .who, html:not(.rm) .fx-sub > .hero .lede, html:not(.rm) .fx-sub > .hero .portrait { animation: fx-open .7s var(--fx-ease) both; }
+html:not(.rm) .fx-sub .page-head h1 { animation-delay: .08s; }
+html:not(.rm) .fx-sub .page-head .lede, html:not(.rm) .fx-sub > .hero .who { animation-delay: .18s; }
+html:not(.rm) .fx-sub > .hero .lede { animation-delay: .26s; }
+html:not(.rm) .fx-sub .page-head img, html:not(.rm) .fx-sub > .hero .portrait { animation-name: fx-open-soft; animation-duration: .9s; animation-delay: .2s; }
+@keyframes fx-open { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fx-open-soft { from { opacity: 0; transform: scale(.96); } }
+@media (scripting: none) and (prefers-reduced-motion: reduce) { .fx-sub * { animation: none !important; } }
+
+/* inner pages: cards lift a little under the pointer */
+.fx-sub .case, .fx-sub .svc, .fx-sub .honor-grid li, .fx-sub .rec { transition: translate .25s ease-out, box-shadow .25s ease-out; }
+html.fx-on .fx-sub .case:hover, html.fx-on .fx-sub .svc:hover, html.fx-on .fx-sub .honor-grid li:hover, html.fx-on .fx-sub .rec:hover { translate: 0 -3px; box-shadow: 0 20px 40px -28px rgb(11 18 32 / .45); }
+
+/* Reduce motion: nothing above keeps moving, and nothing stays hidden */
+.rm .quote-home::before, .rm .says .quote::before, .rm .custom-quote::before { animation: none; }
+
+/* the Reduce motion switch, styled on every page (Builds and Services do not load liquid.css, where these rules also live) */
+.rm-switch { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; padding: 0 12px 0 8px; border: 0; border-radius: 999px; background: none; color: var(--ink-2, #3B4453); box-shadow: inset 0 0 0 1px var(--line, #E3E8EF); font: 600 .82rem/1 var(--font, system-ui, sans-serif); cursor: pointer; }
+.rm-switch:hover { color: var(--ink, #0B1220); box-shadow: inset 0 0 0 1.5px var(--ink-3, #6B7280); }
+.rm-switch[hidden] { display: none; }
+.rm-switch .knob { position: relative; flex: none; width: 30px; height: 18px; border-radius: 999px; background: var(--ink-3, #6B7280); transition: background-color .2s; }
+.rm-switch .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+.rm-switch[aria-checked="true"] .knob { background: var(--emerald-deep, #047857); }
+.rm-switch[aria-checked="true"] .knob::after { transform: translateX(12px); }

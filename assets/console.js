@@ -6,14 +6,14 @@
 (() => {
   // the spec table, in order: a tie goes to the package whose first chip comes earliest
   const PACKAGES = [
-    { chip: "Missed calls on a job", value: "Missed calls", pkg: "Never Miss a Customer" },
-    { chip: "Writing quotes at night", value: "Quoting and estimates", pkg: "One Chore, Gone" },
-    { chip: "Chasing late payments", value: "Invoicing and chasing payment", pkg: "One Chore, Gone" },
-    { chip: "Appointment reminders", value: "Scheduling and reminders", pkg: "One Chore, Gone" },
-    { chip: "Asking for reviews", value: "Asking for reviews", pkg: "One Quick Fix" },
+    { chip: "Repetitive admin work", value: "Repetitive admin work", pkg: "One Chore, Gone" },
+    { chip: "Systems that don't talk", value: "Disconnected systems", pkg: "Custom AI Tool or Agent" },
+    { chip: "Slow lead follow-up", value: "Slow lead follow-up", pkg: "Never Miss a Customer" },
+    { chip: "Reports built by hand", value: "Reports built by hand", pkg: "One Chore, Gone" },
     { chip: "Same questions all day", value: "Answering the same questions over and over", pkg: "One Chore, Gone" },
-    { chip: "Owner reports", value: "Owner reports", pkg: "Rental Owner Reports" },
-    { chip: "Double bookings", value: "Double bookings", pkg: "Rental Owner Reports" }
+    { chip: "Client intake and onboarding", value: "Client intake and onboarding", pkg: "One Chore, Gone" },
+    { chip: "Quotes and invoices", value: "Quotes and invoices", pkg: "One Chore, Gone" },
+    { chip: "Not found on Google or ChatGPT", value: "Not found on Google or ChatGPT", pkg: "Get Found on Google and ChatGPT" }
   ];
 
   // the package with the most picks; ties go to the earliest in PACKAGES; no picks, no package
@@ -32,7 +32,7 @@
 
   const FORM = "check.html";
   const EMPTY = "Waiting for your picks. I'll tell you where I'd start.";
-  const LINES = ["Hi, I'm ClashBot. Tick what eats your week.", "Scanning. Keep going.", "That's a lot of busywork. I can take it."];
+  const LINES = ["Hi, I'm ClashBot. Tick what your team still does by hand.", "Scanning. Keep going.", "That's a lot of busywork. I can take it."];
 
   const init = () => {
     const picker = document.getElementById("picker");
@@ -45,7 +45,7 @@
       const picked = chips.filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.dataset.value);
       const n = picked.length;
       readout.textContent = n ? `${n} ${n === 1 ? "pick" : "picks"}. I'd start with ${pickPackage(picked)}.` : EMPTY;
-      label.textContent = n ? `Get my fix plan for ${n}` : "Get my free video review";
+      label.textContent = n ? `Book a call about ${n === 1 ? "this" : "these " + n}` : "Book a free discovery call";
       const href = n ? `${FORM}?byhand=${encodeURIComponent(picked.join(","))}` : FORM;
       links.forEach(a => a.setAttribute("href", href));
       cta.classList.toggle("is-ready", n > 0);

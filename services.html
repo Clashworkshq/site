@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(d){var m;try{m=localStorage.getItem("cw-motion")}catch(e){}if(m==="reduce"||m==="paused"||(m!=="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches))d.classList.add("rm")})(document.documentElement)</script>
 <title>Services and prices. Clashworks</title>
-<meta name="description" content="Everything Clashworks does for owner-run businesses and experts, in plain words, with a starting price for each. Every job is quoted from a free video review.">
+<meta name="description" content="AI workflows, agents, websites and connected systems for businesses from six figures to eight figures, across marketing and operations. Designed and built by Clayton Trevino, with a starting price for each.">
 <meta name="theme-color" content="#F5F7FA">
 <meta property="og:title" content="Services and prices. Clashworks">
-<meta property="og:description" content="The full list, in plain words, with a starting price for each. Every job is one fixed price, quoted from a free video review.">
+<meta property="og:description" content="The full list, in plain words, with a starting price for each. Every job is one fixed price, quoted from a free discovery call.">
 <meta property="og:image" content="https://clashworks.co/assets/headshot-mint-512.webp">
 <meta property="og:url" content="https://clashworks.co/services.html">
 <meta property="og:type" content="website">
@@ -114,9 +114,28 @@
   html.rm { scroll-behavior: auto; }
   .rm * { transition-duration: .01ms !important; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+  /* small-screen menu */
+  .nav-links li.menu-li { display: none; }
+  @media (max-width: 1099px) { .nav-links li.menu-li { display: block; } }
+  .nav-menu { position: relative; }
+  .nav-menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: .92rem; color: var(--ink); }
+  .nav-menu summary::-webkit-details-marker { display: none; }
+  .nav-menu .bars { display: grid; gap: 3px; }
+  .nav-menu .bars i { display: block; width: 14px; height: 2px; border-radius: 2px; background: currentColor; }
+  .nav-menu[open] summary { border-color: var(--em-deep, #047857); }
+  .menu-panel { position: absolute; right: 0; top: calc(100% + 10px); min-width: 220px; list-style: none; margin: 0; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 40px rgb(11 18 32 / .16); z-index: 60; }
+  .menu-panel li { display: block !important; }
+  .menu-panel a { display: block; padding: 11px 14px; border-radius: 10px; color: var(--ink) !important; font-weight: 600; text-decoration: none; background: none !important; }
+  .menu-panel a:hover, .menu-panel a:focus-visible, .menu-panel a[aria-current] { background: var(--mint, #D1FAE5) !important; }
+  @media (max-width: 600px) { .menu-panel { position: fixed; left: 12px; right: 12px; top: 64px; min-width: 0; } }
+  @media (max-width: 420px) { .nav-menu summary { padding: 9px 11px; font-size: 0; gap: 0; } .nav-links { gap: 10px !important; } }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand-tag { font-family: var(--font, inherit); font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: #047857; margin-top: 3px; white-space: nowrap; }
+  @media (max-width: 480px) { .brand-tag { font-size: 10px; letter-spacing: 0; white-space: normal; max-width: 125px; line-height: 1.2; } }
 </style>
 <link rel="stylesheet" href="assets/ui.css">
 <link rel="stylesheet" href="assets/signin.css">
+<link rel="stylesheet" href="assets/fx.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -140,28 +159,29 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Clashworks home">
       <img src="assets/logo.svg" alt="" width="34" height="34">
-      Clashworks
+      <span class="brand-text">Clashworks<small class="brand-tag">AI that integrates, optimizes, expedites.</small></span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html#packages">Packages</a></li>
       <li><a href="services.html" aria-current="page">Services</a></li>
       <li><a href="index.html#how">How it works</a></li>
-      <li><a href="index.html#builds">What I've built</a></li>
+      <li><a href="builds.html">What I've built</a></li>
       <li><a href="index.html#faq">FAQ</a></li>
       <li><a href="about.html">Who I am</a></li>
       <li class="signin-li"><a class="signin" href="https://portal.clashworks.co" rel="nofollow" aria-label="Client sign in"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><path class="shackle" d="M5 7.2V5.2a3 3 0 0 1 6 0v2"/><rect class="body" x="2.8" y="7.2" width="10.4" height="7.3" rx="2"/><circle class="key" cx="8" cy="10.85" r="1.1"/></svg><span class="signin-text">Client sign in</span><span class="dot" aria-hidden="true"></span></a></li>
-      <li class="cta-li"><a class="btn btn-press" href="check.html">Free video review</a></li>
+      <li class="menu-li"><details class="nav-menu"><summary aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</summary><ul class="menu-panel"><li><a href="index.html">Home</a></li><li><a href="services.html" aria-current="page">Services</a></li><li><a href="builds.html">What I've built</a></li><li><a href="about.html">Who I am</a></li><li><a href="index.html#packages">Packages</a></li><li><a href="index.html#how">How it works</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://portal.clashworks.co" rel="nofollow">Client sign in</a></li></ul></details></li>
+      <li class="cta-li"><a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Free discovery call</a></li>
     </ul>
   </div>
 </header>
 
-<main id="main">
+<main id="main" class="fx-sub">
 <section class="page-head">
   <div class="wrap">
     <div>
-      <span class="kicker">The full list</span>
+      <span class="kicker">Marketing and operations</span>
       <h1>Services and prices.</h1>
-      <p class="lede">Every job starts with a free video review, then gets one fixed price and one number we agree on first. If we can't show you that agreed number 30 days after delivery, you get your fees back (<a href="terms.html#guarantee">conditions</a>). Prices below are where each one starts.</p>
+      <p class="lede">Whether you run a growing six-figure business or an eight-figure firm with several teams, every project below is designed and built by me, not just recommended. Every job starts with a free 20-minute discovery call, then gets one fixed price and one number we agree on first. If we can't show you that agreed number 30 days after delivery, you get your fees back (<a href="terms.html#guarantee">conditions</a>). Prices below are where each one starts.</p>
     </div>
     <img src="assets/operator-point-left-still-480.webp" width="480" height="480" alt="" loading="lazy">
   </div>
@@ -171,26 +191,26 @@
   <div class="wrap">
     <div class="group-head">
       <h2 id="g-fix">Fix</h2>
-      <p>Stop losing customers this week.</p>
+      <p>Stop losing the leads you already paid for.</p>
     </div>
     <ul class="svc-grid">
       <li class="svc">
         <h3>One Quick Fix</h3>
         <p class="what">Try one thing first: a text that goes out on its own when you miss a call, a quote form that always asks for a phone number, or automatic review requests after each job. Each one comes with a counter, so you can see what it brings in.</p>
         <p class="price">from $500<small>About 1 week</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: One Quick Fix">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: One Quick Fix">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>Never Miss a Customer</h3>
         <p class="what">All three quick fixes, plus an instant reply to every new inquiry, and every step from someone finding you to calling you checked and fixed.</p>
         <p class="price">from $1,500<small>About 2 weeks</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Never Miss a Customer">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Never Miss a Customer">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>Get Found on Google</h3>
         <p class="what">Your Google Maps listing cleaned up, automatic review requests, a page for each service, and a monthly check on whether Google and ChatGPT suggest you when someone asks.</p>
         <p class="price">from $2,000<small>to set up, then from $500 a month</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Get Found on Google">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Get Found on Google">Book a free discovery call</a>
       </li>
     </ul>
   </div>
@@ -200,38 +220,38 @@
   <div class="wrap">
     <div class="group-head">
       <h2 id="g-build">Build</h2>
-      <p>Websites, and the tools that run your week.</p>
+      <p>Websites, connected systems and the tools that run your operations.</p>
     </div>
     <ul class="svc-grid">
       <li class="svc">
         <h3>One-Page Website</h3>
         <p class="what">A one-page website for one service. It has a quote form that asks for a phone number, a tap-to-call button, and a counter for calls and requests. It loads fast on a phone.</p>
         <p class="price">from $800<small>About 1 week</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: One-Page Website">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: One-Page Website">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>New Website</h3>
         <p class="what">Five to eight pages that load fast on a phone, with the quote form and the automatic missed-call text built in, and a count of calls and form requests from day one. Rental owners can add direct booking, so guests book with you.</p>
         <p class="price">from $2,500<small>About 2 to 3 weeks</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: New Website">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: New Website">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>One Chore, Gone</h3>
         <p class="what">Pick the chore you hate most: quotes, appointment reminders, chasing payments, answers to the same five questions, or a daily report. I make it run on its own.</p>
         <p class="price">from $1,000<small>About 1 week</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: One Chore, Gone">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: One Chore, Gone">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>Rental Owner Reports</h3>
         <p class="what">For property managers and rental owners with 3 or more units. All your bookings land in one sheet every day, double bookings get flagged, and your owners get a monthly report with revenue and occupancy. If it ever stops, you get an alert.</p>
         <p class="price">from $1,500<small>to set up, then from $150 a month</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Rental Owner Reports">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Rental Owner Reports">Book a free discovery call</a>
       </li>
       <li class="svc">
-        <h3>A Custom Tool for Your Team</h3>
-        <p class="what">A tool built for how your team works. It starts with a short paid call that ends in a one-page plan and a fixed price.</p>
+        <h3>A Custom AI Tool or Agent for Your Team</h3>
+        <p class="what">For bigger problems in marketing or operations: several systems connected, an AI agent your team uses every day, or a workflow that runs across departments. Built for how your team works. It starts with a short paid call that ends in a one-page plan and a fixed price.</p>
         <p class="price">from $3,000<small>Quoted after the paid $300 call, which is credited to the build</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: A Custom Tool for Your Team">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: A Custom AI Tool or Agent for Your Team">Book a free discovery call</a>
       </li>
     </ul>
   </div>
@@ -241,20 +261,20 @@
   <div class="wrap">
     <div class="group-head">
       <h2 id="g-market">Market</h2>
-      <p>More of the right people finding what we fixed.</p>
+      <p>More of the right people finding you, on Google and in AI answers.</p>
     </div>
     <ul class="svc-grid">
       <li class="svc">
         <h3>Written Game Plan</h3>
-        <p class="what">The written version of the free video review: what to fix first, in order of what pays back most, with three of your competitors checked and a look at whether ChatGPT suggests you.</p>
+        <p class="what">The written version of the discovery call: what to fix first, in order of what pays back most, with three of your competitors checked and a look at whether ChatGPT suggests you.</p>
         <p class="price">from $1,000<small>About 1 week. Credited to your first project</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Written Game Plan">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Written Game Plan">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>AI Search Check-in</h3>
         <p class="what">Each month I ask ChatGPT and Google the questions your customers ask, tell you whether they suggest you, and fix your pages when you're missing. No promises on where you show up, just the monthly numbers.</p>
         <p class="price">from $250 a month</p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: AI Search Check-in">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: AI Search Check-in">Book a free discovery call</a>
       </li>
     </ul>
   </div>
@@ -264,26 +284,26 @@
   <div class="wrap">
     <div class="group-head">
       <h2 id="g-run">Run</h2>
-      <p>Keep it working after I leave.</p>
+      <p>Keep it working, and keep improving, after launch.</p>
     </div>
     <ul class="svc-grid">
       <li class="svc">
         <h3>Front Desk Training</h3>
         <p class="what">I teach your office the shortcuts, on your own accounts. Two hours with you or your office manager, one workflow set up and running, and a one-page cheat sheet.</p>
         <p class="price">from $750<small>Half a day, with the setup</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Front Desk Training">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Front Desk Training">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>Website Upkeep</h3>
         <p class="what">Hosting, a check that your site is up, security updates, up to two hours of edits a month, and a one-line monthly report.</p>
         <p class="price">from $75 a month<small>Sold with a new website or a one-page website</small></p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Website Upkeep">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Website Upkeep">Book a free discovery call</a>
       </li>
       <li class="svc">
         <h3>Monthly Upkeep</h3>
         <p class="what">I keep everything I've set up running and improve one thing a month, with a one-page report of the numbers.</p>
         <p class="price">from $500 a month</p>
-        <a class="btn btn-press" href="check.html" aria-label="Get my free video review: Monthly Upkeep">Get my free video review</a>
+        <a class="btn btn-press" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call" aria-label="Book a free discovery call: Monthly Upkeep">Book a free discovery call</a>
       </li>
     </ul>
   </div>
@@ -291,7 +311,7 @@
 
 <section class="fine">
   <div class="wrap">
-    <p>Every job is scoped from the free video review, gets one fixed price, and is counted from day one. I don't run ad budgets and I don't promise rankings or lead counts. Not sure which one fits? <a href="check.html">Start with the free video review</a> and I'll tell you.</p>
+    <p>Every job is scoped from a free discovery call, gets one fixed price, and is counted from day one. I don't run ad budgets and I don't promise rankings or lead counts. Not sure which one fits? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Book a free discovery call</a> and I'll tell you. Bigger project, or several teams? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0wOY1qlsfw-iFNxBrmBwi-8nJfYE1HlbR9o9hM8nX7DxwoVHeHFyt7jaNRYnnz6ez3OvthjFn4" target="_blank" rel="noopener" data-track="Book call">Book a 20-minute strategy call</a> and we'll scope it together.</p>
   </div>
 </section>
 </main>
@@ -322,5 +342,6 @@ const onScroll = () => nav.classList.toggle("is-stuck", scrollY > 8);
 onScroll(); addEventListener("scroll", onScroll, { passive: true });
 </script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/fx.js" defer></script>
 </body>
 </html>
